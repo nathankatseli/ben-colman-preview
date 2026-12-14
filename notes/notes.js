@@ -80,12 +80,13 @@ if (library) {
   const query = new URLSearchParams(location.search);
   let topic = topics.some(t => t.dataset.topic === query.get('topic')) ? query.get('topic') : 'all';
   search.value = query.get('q') || '';
+  const normalise = value => value.toLowerCase().replace(/['’‘]/g, '');
   function filter() {
-    const terms = search.value.toLowerCase().trim().split(/\s+/);
+    const terms = normalise(search.value).trim().split(/\s+/);
     let count = 0;
     topics.forEach(t => t.setAttribute('aria-pressed', t.dataset.topic === topic));
     for (const item of cards) {
-      const text = (item.textContent + " " + item.dataset.search).toLowerCase();
+      const text = normalise(item.textContent + " " + item.dataset.search);
       item.hidden = (topic !== 'all' && item.dataset.category !== topic) || !terms.every(t => text.includes(t));
       if (!item.hidden) count++;
     }
@@ -100,6 +101,12 @@ if (library) {
   }
   topics.forEach(t => t.addEventListener('click',()=>{topic=t.dataset.topic;filter()}));
   search.addEventListener('input',filter);
+  search.addEventListener('keydown',event => {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    search.blur();
+    library.querySelector('.topics-control').scrollIntoView({block:'start'});
+  });
   empty.querySelector('button').addEventListener('click',()=>{topic='all';search.value='';filter();search.focus()});
   filter();
   library.querySelector('.find').hidden = library.querySelector('.topics-control').hidden = false;
