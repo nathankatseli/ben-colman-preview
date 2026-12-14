@@ -13,7 +13,7 @@
   --section:clamp(58px,6.4vw,100px);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:20px}
+html{scroll-padding-top:20px}
 body{margin:0;font:400 1.0625rem/1.58 var(--type);background:white;color:var(--ink);-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3,p,dl,dd,ul,figure,blockquote{margin:0}
@@ -247,6 +247,17 @@ body{background:#fff}
 .guide-request-copy .guide-consent{font-size:.875rem;color:var(--muted,#556679)}
 .guide-request>.button{flex-shrink:0}
 .guide-dialog{width:min(740px,calc(100% - 32px));height:min(860px,calc(100% - 32px));height:min(860px,calc(100dvh - 32px));min-width:0;max-width:none;max-height:none;margin:auto;padding:0;overflow:hidden;border:1px solid #c8d1d8;border-radius:10px;color:#192b3e;background:#fff;box-shadow:0 24px 95px #12233435}
+a, button, summary { touch-action: manipulation }
+.guide-dialog-header, .film-bar {position:relative; overflow:hidden; flex-shrink:0}
+dialog:has(iframe[aria-busy="true"]) :is(.guide-dialog-header,.film-bar)::after {
+  content:""; position:absolute; inset:auto 0 0; height:3px; background:#cf1e2d;
+}
+@media (prefers-reduced-motion:no-preference) {
+  dialog:has(iframe[aria-busy="true"]) :is(.guide-dialog-header,.film-bar)::after {
+    width:38%; animation:loading-frame 1s ease-in-out infinite alternate;
+  }
+  @keyframes loading-frame {from{transform:translateX(0)} to{transform:translateX(165%)}}
+}
 .guide-dialog[open]{display:flex;flex-direction:column}
 .guide-dialog::backdrop{background:rgb(11 25 39 / .55)}
 .guide-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;border-bottom:1px solid #d6dfe5}
@@ -322,6 +333,8 @@ img[src$="smart-sellers-guide.webp"]{object-fit:contain;background:#f3eee7}
 .archive{padding-bottom:var(--reading-space)}
 .library-title{align-items:flex-end;gap:20px;padding:18px 0 32px}
 .library-title h1{font-size:clamp(2.55rem,4.3vw,4rem);margin:10px 0 0}
+.archive .find[hidden],.archive .topics-control[hidden]{display:flex!important;visibility:hidden}
+@media(max-width:880px){.archive .topics-control[hidden]{display:block!important}}
 .find{display:flex;gap:10px;align-items:center;padding:0 14px;border:1px solid #abbcca;border-radius:5px;color:var(--muted);width:300px;max-width:100%;margin-bottom:3px}
 .find:focus-within{outline:2px solid var(--blue);outline-offset:2px}
 .find input{font:400 1rem/1.35 var(--type);padding:12px 0;background:none;flex:1;border:0;outline:none;width:100%;min-width:0;color:var(--ink)}
@@ -424,7 +437,7 @@ img[src$="smart-sellers-guide.webp"]{object-fit:contain;background:#f3eee7}
  .more-head a{font-size:.79rem}
  .more-head svg{width:15px}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 @media print{.mast,.trail,.rail,.next,.contact-chapter,.agent-footer,.button,.topics-control,.find{display:none}.reading-grid{display:block}.copy section{break-inside:avoid}.feature-photo{min-height:220px}}
 .inline-more{display:inline-flex;align-items:center;gap:9px;font-weight:530;color:var(--blue);font-size:1rem;text-decoration:none;min-height:44px;margin-top:12px}
 .inline-more:hover{text-decoration:underline;text-underline-offset:4px}
