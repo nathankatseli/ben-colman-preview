@@ -83,6 +83,15 @@
   cursor: ew-resize;
   touch-action: pan-y;
 }
+.room-wipe.direct-drag {
+  cursor:ew-resize;
+  touch-action:pan-y;
+  touch-action:pan-y pinch-zoom;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+}
+.room-wipe.direct-drag input {pointer-events:none}
 .room-wipe input::-webkit-slider-thumb {appearance: none; width: 1px; height: 100%}
 .room-wipe input::-moz-range-thumb {width: 1px; border: 0}
 .room-view picture {display:block;width:100%;height:100%}
@@ -103,7 +112,8 @@
 .room-handle span {
   position:absolute;
   top:50%;
-  left:0;
+  /* Keep the grip reachable even at a full reveal. */
+  left: clamp(calc(24px - var(--divide)), 0px, calc(100% - 24px - var(--divide)));
   transform: translate(-50%,-50%);
   height: 44px;
   width: 44px;
