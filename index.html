@@ -481,10 +481,10 @@ details>summary:focus-visible{outline-offset:2px}
 .author .extra-bio a{color:#e4eef9;text-underline-offset:4px}
 .author .extra-bio p,.author .extra-bio ul{max-width:65ch;color:#e1eaf2;margin:7px 0;line-height:1.48}
 .author .extra-bio ul{padding-left:1.1em}
-.agent-footer{background:#192d42;color:#edf2f6;padding-block:25px}
-.agent-footer .shell{display:flex;align-items:center;justify-content:space-between;gap:18px}
-.agent-footer p{font-size:.86rem}
-.agent-footer a{color:#fff;text-underline-offset:4px;font-size:.88rem}
+
+
+
+
 :target{scroll-margin-top:15px}
 @media(max-width:1150px){
  .wide-nav{display:none}.mobile-nav{display:block}
@@ -500,11 +500,11 @@ details>summary:focus-visible{outline-offset:2px}
  .guide-head{order:-1}.product{min-height:205px}.product .book-stage{height:225px;min-height:0;margin:0}.product .book{width:130px}
  .guide-drawers{margin-top:18px}.why-spread{grid-template-columns:1fr}
  #reviews .review blockquote{min-height:0}
- .agent-footer .shell{flex-wrap:wrap}.story-fold>summary{font-size:.99rem}
+ .story-fold>summary{font-size:.99rem}
 }
 
 .services-chapter h2{max-width:20ch}
-.agent-services,.agent-feature-links,.agent-contact,.agent-sales{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,45px)}
+.agent-services,.agent-feature-links,.agent-sales{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,45px)}
 .agent-services{margin-top:clamp(24px,3.3vw,46px)}
 .agent-services article,.agent-feature-links li{border-top:1px solid #b9c8d3;padding-top:16px}
 .agent-services h3{max-width:21ch}
@@ -559,22 +559,11 @@ details>summary:focus-visible{outline-offset:2px}
 .agent-feature-links li a{font-weight:550;display:inline-flex;align-items:center;min-height:44px}
 .agent-resource-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 25px;margin:8px 0 22px}
 .agent-resource-list a{display:inline-flex;align-items:center;min-height:44px;font-size:.94rem}
-.contact-chapter{background:#eff3f6}
-.contact-chapter .agent-contact{grid-template-columns:1.05fr 1fr .75fr}
-.agent-contact h2,.agent-contact h3{margin-bottom:16px}
-.agent-contact h3{font-size:1.24rem}
-.agent-contact p,.branch-address{font-size:.96rem;color:var(--ink-secondary);margin-top:12px;font-style:normal;line-height:1.5}
-.agent-contact .button{margin:15px 10px 7px 0}
-.agent-contact .text-link{display:inline-block;line-height:1.5;font-size:.94rem}
-.branch-address strong{font-size:.9rem;font-weight:590;color:var(--ink)}
-.agent-social{display:flex;flex-wrap:wrap;column-gap:14px;margin:12px 0}
-.agent-social a,.contact-actions a{display:inline-flex!important;align-items:center;font-size:.875rem;min-height:40px}
-.contact-actions{display:grid;justify-items:start;margin-top:8px}
-#contact-ben .agent-contact p > a[data-agent-form]{min-height:44px;align-content:center}
+
 .fit .guide-art{width:min(155px,100%);margin:14px 0 0}
-@media(max-width:930px){.property-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:25px}.contact-chapter .agent-contact{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:930px){.property-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:25px}}
 @media(max-width:700px){
- .agent-services,.contact-chapter .agent-contact{grid-template-columns:1fr;gap:24px}
+ .agent-services{grid-template-columns:1fr;gap:24px}
  .agent-services h3{max-width:none}.key-decisions .topics{gap:14px}
  .agent-services article{padding-top:15px}.agent-services article p{margin:7px 0 2px}
  .property-grid{gap:22px 14px}
@@ -587,7 +576,7 @@ details>summary:focus-visible{outline-offset:2px}
  .sold-property-link{grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:2px 10px}
  .sold-property-link .sold-date{grid-column:1/-1;font-size:.79rem}
  .key-decisions{padding-bottom:17px}.key-decisions .topics{gap:0}
- .branch-address strong{display:none}.branch-address br:first-of-type{display:none}
+ 
 }
 @media(max-width:365px){.property-grid{grid-template-columns:1fr}.agent-sales{grid-template-columns:1fr}}
 .guide-head .consent-note{color:var(--muted);font-size:.8rem;line-height:1.4;margin-top:4px}
@@ -833,6 +822,143 @@ dialog.ben-film::backdrop {background:#091622ce}
   background:#eef3f6;color:#304960;letter-spacing:0
 }
 .preview-notice strong {font-weight:600}
+/* Contact and footer */
+.contact-chapter {background:#f1f5f7; padding-block:clamp(42px,4.8vw,74px) clamp(38px,4.1vw,64px)}
+.contact-intro,.contact-buttons,.footer-main,.footer-bottom,
+.agent-social,.social-icons,.footer-bottom nav {display:flex;align-items:center}
+.contact-intro,.footer-main,.footer-bottom {justify-content:space-between;gap:24px}
+.contact-intro {padding-bottom:clamp(30px,3vw,46px);border-bottom:1px solid #d0dae1}
+.contact-context {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.contact-person {display:grid;align-items:center;grid-template-columns:auto 1fr;column-gap:24px;row-gap:3px}
+.contact-person img {grid-row:1/3;display:block;width:100px;height:100px;border-radius:50%;object-fit:cover}
+.contact-title-group h2 {margin:0 0 10px}
+.contact-title-group p,.contact-hours,.local-details p,.local-details address {
+  font-size:.97rem;line-height:1.55;color:var(--ink-secondary);font-style:normal;
+}
+.contact-title-group p strong {color:var(--ink);font-weight:580}
+.contact-day::after {content:"·";margin:0 3px 0 7px}
+.contact-hours span {display:inline-block}
+.contact-buttons {gap:12px;flex-wrap:wrap;justify-content:center}
+.contact-buttons .button {gap:10px;padding-inline:18px}
+.contact-buttons .general-contact {border:1px solid #b7c5d0;background:transparent;color:var(--ink)}
+.contact-buttons .general-contact:hover {border-color:#8295a7;background:white}
+.contact-methods {flex:none;display:grid;justify-items:center;gap:8px;padding-top:12px}
+.contact-chapter a,.agent-footer a {text-decoration:none}
+.contact-chapter svg,.agent-footer svg {flex:none}
+.contact-chapter a:not(.button),.agent-footer a {display:inline-flex;align-items:center;gap:8px;font-size:.94rem;line-height:1.35;font-weight:510;min-height:40px}
+.contact-chapter a:not(.button):hover,.agent-footer .rea-link:hover,.footer-bottom a:hover {text-decoration:underline;text-underline-offset:4px}
+.contact-chapter a svg {width:18px;height:18px}
+.local-details {padding-top:clamp(28px,2.8vw,42px);display:grid;grid-template-columns:1.18fr 1fr .82fr;gap:clamp(28px,5.2vw,84px)}
+@media (min-width:701px) {
+  .service-locations,.local-office {display:grid;grid-template-rows:auto 1fr auto;align-items:start;justify-items:start}
+  .local-office .street {display:block}
+  .address-comma {display:none}
+  @supports (grid-template-rows:subgrid) {
+    .local-details {grid-template-rows:auto 1fr auto;row-gap:0}
+    .service-locations,.local-office {grid-row:1/4;grid-template-rows:subgrid}
+    .elders-options {grid-row:1/4}
+  }
+}
+.local-details h3,.contact-chapter h3 a:not(.button) {color:var(--ink);font-size:1.23rem;font-weight:600;min-height:0;margin:0;letter-spacing:-.023em;line-height:1.3}
+.local-details h3 {margin-bottom:13px}
+.local-details h3 svg {color:var(--muted)}
+.local-details p {max-width:41ch;text-wrap:balance}
+.contact-chapter .local-details .office-phone,.contact-chapter .local-details .map-link {margin-top:7px}
+.elders-options nav {display:grid;justify-items:start;margin-block:-7px}
+.contact-chapter .elders-options a {min-height:35px;font-weight:490;justify-content:space-between;width:100%}
+.contact-chapter .elders-options a svg,.agent-social .rea-link svg {width:15px;height:15px;opacity:.75}
+.agent-footer {background:#172d42;color:white;padding:28px 0 13px}
+.footer-main {padding-bottom:24px}
+.footer-identity {display:grid;gap:3px}
+.footer-identity strong{font-size:1.22rem;font-weight:585;letter-spacing:-.03em;line-height:1.23}
+.footer-identity span {font-size:.91rem;color:#c6d3de}
+.agent-social {gap:23px}
+.agent-footer .rea-link {font-size:.9rem;font-weight:480}
+.social-icons {position:relative;gap:3px;padding-left:13px}
+.social-icons::before {content:"";position:absolute;left:0;width:1px;height:19px;background:#ffffff40}
+.social-icons a {width:44px;min-height:44px;justify-content:center;border-radius:50%}
+.social-icons a:hover {background:#ffffff18}
+.social-icons svg {width:22px;height:22px}
+.footer-bottom {padding-top:13px;border-top:1px solid #ffffff2b}
+.footer-bottom nav {gap:26px}
+.footer-bottom a {font-size:.84rem;color:#ccd8e2;font-weight:430;min-height:44px}
+.footer-bottom .return-top {font-weight:520;color:white}
+.return-top svg {width:16px;height:16px}
+.agent-footer :focus-visible {outline-color:white;outline-offset:1px}
+@media (max-width:1060px) {
+  .contact-person {column-gap:16px}
+  .contact-person img {width:78px;height:78px}
+  .contact-buttons {gap:9px}
+  .contact-buttons .button {font-size:.89rem;gap:8px;padding-inline:13px}
+  .local-details {column-gap:26px;grid-template-columns:1fr 1fr .8fr}
+}
+@media (max-width:960px) {
+  .contact-intro {flex-direction:column;gap:23px}
+  .contact-person {column-gap:22px}
+  .contact-person img {width:88px;height:88px}
+  .contact-methods {padding:0;gap:3px}
+  .contact-buttons .button {min-width:205px}
+  .local-details {grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+  .elders-options {margin-top:24px}
+  .elders-options {grid-column:1/-1;grid-row:auto; border-top:1px solid #d0dae1;padding-top:25px}
+  .elders-options nav {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .contact-chapter .elders-options a {min-height:44px}
+  .agent-social {gap:14px}
+  .social-icons {gap:0;padding-left:5px}
+}
+@media (max-width:700px) {
+  .contact-intro {padding-bottom:21px}
+  .contact-title-group h2 {font-size:2rem;margin-bottom:6px}
+  .contact-person {column-gap:15px;row-gap:15px}
+  .contact-person img {grid-row:1/2;width:80px;height:80px}
+  .contact-title-group p {font-size:.92rem}
+  .contact-title-group p strong {display:block}
+  .title-dot {display:none}
+  .contact-hours {grid-column:1/-1;font-size:.91rem;text-align:center}
+  .contact-buttons .button {min-width:0;min-height:48px}
+  .local-details {grid-template-columns:1fr;gap:0}
+  .local-details h3 {margin-bottom:9px}
+  .local-details p {max-width:none}
+  .local-office,.elders-options {border-top:1px solid #d0dae1;margin-top:18px;padding-top:24px}
+  .contact-chapter a:not(.button) {min-height:44px}
+  .contact-chapter h3 a:not(.button) {min-height:0}
+  .contact-chapter .local-details .office-phone,.contact-chapter .local-details .map-link {margin-top:2px}
+  .elders-options nav {column-gap:12px;margin-block:0 -8px}
+  .agent-footer {padding-block:28px 18px}
+  .footer-main {flex-direction:column;align-items:flex-start;gap:12px;padding-bottom:14px}
+  .agent-social {justify-content:space-between;width:100%}
+  .footer-bottom {gap:12px;padding-top:13px}
+  .footer-bottom nav {gap:18px}
+  .footer-bottom a {font-size:.815rem}
+}
+@media(max-width:499px){
+  .contact-intro {gap:17px}
+  .contact-methods,.contact-buttons {width:100%}
+  .contact-buttons {flex-direction:column}
+  .contact-buttons .button {width:100%;font-size:.94rem}
+  .elders-options nav {grid-template-columns:1fr}
+  .agent-footer .return-top {justify-content:center;width:44px;border:1px solid #ffffff55;border-radius:50%;flex:none}
+  .agent-footer .return-top span {display:none}
+  .return-top svg {width:19px;height:19px}
+  .footer-bottom nav {gap:3px 16px;flex-wrap:wrap}
+  .agent-social {gap:3px}
+  .social-icons {padding:0}
+  .social-icons::before {display:none}
+  .social-icons a {width:40px}
+  .agent-footer .rea-link {font-size:.84rem;gap:4px}
+}
+@media(max-width:385px) {
+  .contact-person img {width:66px;height:66px}
+  .contact-title-group h2 {font-size:1.84rem}
+  .contact-title-group p {font-size:.875rem}
+  .contact-person {column-gap:11px}
+  .contact-day::after {margin-left:3px;margin-right:1px}
+  .contact-hours {font-size:.84rem}
+  .agent-social {flex-wrap:wrap}
+  .footer-bottom nav {display:grid;gap:0}
+  .footer-bottom nav a {min-height:38px}
+}
+
 </style></head><body><a class="skip" href="#main">Skip to content</a>
 <aside class="preview-notice" aria-label="Preview notice"><strong>Design preview</strong> &nbsp;·&nbsp; Enquiry forms are live</aside>
 <header class="mast">
@@ -1097,31 +1223,79 @@ dialog.ben-film::backdrop {background:#091622ce}
     </details>
   </div>
 </section><section id="contact-ben" class="chapter contact-chapter" aria-labelledby="contact-title">
-  <div class="shell agent-contact">
-    <div><h2 id="contact-title" class="section-title">Talk to Ben</h2>
-      <p>Ben Colman · Residential Sales Consultant<br>Elders Real Estate South West</p>
-      <a class="button" href="tel:+61490966173">Call 0490 966 173</a>
-      <a class="text-link" href="mailto:ben.colman@elders.com.au">ben.colman@elders.com.au</a>
-      <p><a class="text-link" data-agent-form="contact" href="https://bencolmanrealestate.com.au/styling/#form-field-name">Leave a general enquiry</a></p>
-    <div class="contact-actions"><a class="text-link" href="https://bunbury.eldersrealestate.com.au/team/ben-colman/#contact">Send an enquiry through Elders</a> <a class="text-link" href="https://bunbury.eldersrealestate.com.au/request-an-appraisal/">Request an appraisal through Elders</a></div>
- </div>
-    <div><h3>Greater Bunbury</h3>
-      <p>Bunbury, East Bunbury, South Bunbury, Australind, Carey Park, Dalyellup, Eaton, Gelorup, Usher and Withers.</p>
-      <p>Ben’s enquiry hours are Monday to Friday, 8:30 am to 5:30 pm.</p>
-      <a class="text-link" href="https://www.google.com/maps/place/Ben+Colman+-+Elders+Real+Estate/@-33.3010582,115.5366912,11z/data=!4m6!3m5!1s0x2a2e1d3f4bd00001:0xfb4d429852c94fa3!8m2!3d-33.3366636!4d115.6704976!16s%2Fg%2F11y76j100p?entry=ttu&amp;g_ep=EgoyMDI1MDIwOS4wIKXMDSoASAFQAw%3D%3D">Find Ben on Google Maps</a>
-      <nav class="agent-social" aria-label="Ben’s social profiles">
-        <a href="https://www.facebook.com/bencolmanrealestate">Facebook</a>
-        <a href="https://www.instagram.com/bencolmanrealestate">Instagram</a>
-        <a href="https://tiktok.com/@bcolmanrealestate">TikTok</a>
-        <a href="https://www.realestate.com.au/agent/ben-colman-3262688">realestate.com.au</a>
-      <a class="text-link" href="https://www.linkedin.com/in/ben-colman-347a2117b">LinkedIn</a><a class="text-link" href="https://youtu.be/aHVLVKfjBp8">YouTube</a></nav>
-      <a class="text-link" href="https://bencolmanrealestate.com.au/privacy-policy/">Privacy policy</a>
+  <div class="shell">
+    <div class="contact-intro">
+      <div class="contact-person">
+        <img src="data:image/webp;base64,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" alt="" width="92" height="92" loading="lazy">
+        <div class="contact-title-group">
+          <h2 id="contact-title">Talk to Ben</h2>
+          <p><strong>Ben Colman</strong><span class="title-dot" aria-hidden="true"> · </span><span>Residential Sales Consultant</span></p>
+        </div>
+        <p class="contact-hours"><span class="contact-context">Enquiry hours </span><span class="contact-day">Monday to Friday</span> <span>8:30 am to 5:30 pm</span></p>
+      </div>
+      <div class="contact-methods">
+        <div class="contact-buttons">
+          <a class="button" href="tel:+61490966173"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 3H4.8A1.8 1.8 0 0 0 3 5c.8 8.6 7.5 15.3 16 16a1.8 1.8 0 0 0 2-1.8v-3a1.7 1.7 0 0 0-1.4-1.7l-3-.7a1.7 1.7 0 0 0-1.6.5l-1.5 1.5a15.7 15.7 0 0 1-5.3-5.3L9.7 9a1.7 1.7 0 0 0 .5-1.6l-.7-3A1.7 1.7 0 0 0 7.9 3Z"/></svg>Call 0490 966 173</a>
+          <a class="button general-contact" data-agent-form="contact" href="https://bencolmanrealestate.com.au/styling/#form-field-name"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18.6c-2.1-1.7-3.5-4-3.5-6.9 0-5 4.2-8.9 9.5-8.9s9.5 3.9 9.5 8.9-4.2 9-9.5 9c-1.1 0-2.3-.2-3.4-.6L3 21.4l1.7-4.2"/><path d="M8 10h8M8 14h5"/></svg>Leave a general enquiry</a>
+        </div>
+        <a class="contact-email" href="mailto:ben.colman@elders.com.au"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.4" y="4.7" rx="2" width="19.2" height="14.6"/><path d="m3 6 9 6.8L21 6"/></svg>ben.colman@elders.com.au</a>
+      </div>
     </div>
-  <div class="branch"><h3>The Elders office</h3><address class="branch-address"><strong>Bunbury office</strong><br>11 Stirling Street, Bunbury WA 6230<br><a class="text-link" href="tel:+61897968400">08 9796 8400</a></address>
- <p class="offices"><a class="text-link" href="https://bunbury.eldersrealestate.com.au/">Bunbury office</a> · <a class="text-link" href="https://regionalwa.eldersrealestate.com.au/">Western Australia office</a></p>
- <p class="agency-services"><a class="text-link" href="https://bunbury.eldersrealestate.com.au/our-offices/">Elders office directory</a> · <a class="text-link" href="https://bunbury.eldersrealestate.com.au/wp-content/uploads/sites/47/2025/04/ELDERS-Privacy-Collection-Statement.pdf">Privacy collection statement</a></p>
- </div></div>
-</section></main><footer class="agent-footer"><div class="shell"><p>Ben Colman · Elders Real Estate South West<br><small>Targeted prep. Stronger offers.</small></p><a href="#main">Back to top ↑</a></div></footer><dialog class="guide-dialog" id="guide-dialog" aria-labelledby="request-dialog-title">
+    <div class="local-details">
+      <div class="service-locations">
+        <h3>Greater Bunbury</h3>
+        <p>Bunbury, East&nbsp;Bunbury, South&nbsp;Bunbury, Australind, Carey&nbsp;Park, Dalyellup, Eaton, Gelorup, Usher and Withers.</p>
+        <a class="map-link" href="https://www.google.com/maps/place/Ben+Colman+-+Elders+Real+Estate/@-33.3010582,115.5366912,11z/data=!4m6!3m5!1s0x2a2e1d3f4bd00001:0xfb4d429852c94fa3!8m2!3d-33.3366636!4d115.6704976!16s%2Fg%2F11y76j100p?entry=ttu&amp;g_ep=EgoyMDI1MDIwOS4wIKXMDSoASAFQAw%3D%3D"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Find Ben on Google Maps</a>
+      </div>
+      <div class="local-office">
+        <h3><a href="https://bunbury.eldersrealestate.com.au/">Bunbury office <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg></a></h3>
+        <address>
+          Elders Real Estate South West<br>
+          <span class="street">11 Stirling Street<span class="address-comma">,</span></span> Bunbury&nbsp;WA&nbsp;6230
+        </address>
+        <a class="office-phone" href="tel:+61897968400"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 3H4.8A1.8 1.8 0 0 0 3 5c.8 8.6 7.5 15.3 16 16a1.8 1.8 0 0 0 2-1.8v-3a1.7 1.7 0 0 0-1.4-1.7l-3-.7a1.7 1.7 0 0 0-1.6.5l-1.5 1.5a15.7 15.7 0 0 1-5.3-5.3L9.7 9a1.7 1.7 0 0 0 .5-1.6l-.7-3A1.7 1.7 0 0 0 7.9 3Z"/></svg>08 9796 8400</a>
+      </div>
+      <div class="elders-options">
+        <h3>Elders services</h3>
+        <nav aria-label="Elders enquiries and offices">
+          <a href="https://bunbury.eldersrealestate.com.au/team/ben-colman/#contact" aria-label="Send an enquiry through Elders">Send an enquiry <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg></a>
+          <a href="https://bunbury.eldersrealestate.com.au/request-an-appraisal/" aria-label="Request an appraisal through Elders">Request an appraisal <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg></a>
+          <a href="https://regionalwa.eldersrealestate.com.au/">Western Australia office <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg></a>
+          <a href="https://bunbury.eldersrealestate.com.au/our-offices/">Elders office directory <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg></a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="agent-footer">
+  <div class="shell">
+    <div class="footer-main">
+      <div class="footer-identity">
+        <strong>Ben Colman</strong>
+        <span>Targeted prep. Stronger offers.</span>
+      </div>
+      <nav class="agent-social" aria-label="Ben’s profiles">
+        <a href="https://www.realestate.com.au/agent/ben-colman-3262688" class="rea-link">realestate.com.au <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 18.5 18 6M6.5 6H18v11.5"/></svg></a>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/bencolmanrealestate" aria-label="Facebook" title="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.88v-7H7.9v-2.9h2.5V9.8c0-2.5 1.47-3.9 3.72-3.9 1.08 0 2.21.2 2.21.2v2.45h-1.3c-1.24 0-1.6.78-1.6 1.56V12h2.8l-.45 2.89h-2.34v7A10 10 0 0 0 22 12Z"/></svg></a>
+          <a href="https://www.instagram.com/bencolmanrealestate" aria-label="Instagram" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle stroke="none" fill="currentColor" cx="17.5" cy="6.6" r="1.2"/></svg></a>
+          <a href="https://tiktok.com/@bcolmanrealestate" aria-label="TikTok" title="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M13.5 2h3.45c.2 2.6 1.75 4.42 4.55 4.85v3.49a9 9 0 0 1-4.55-1.49v6.69A6.53 6.53 0 1 1 10.4 9c.44 0 .8.03 1.17.11v3.63a3 3 0 1 0 1.93 2.81Z"/></svg></a>
+          <a href="https://www.linkedin.com/in/ben-colman-347a2117b" aria-label="LinkedIn" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path fill-rule="evenodd" d="M4.5 2.75h15A1.75 1.75 0 0 1 21.25 4.5v15a1.75 1.75 0 0 1-1.75 1.75h-15a1.75 1.75 0 0 1-1.75-1.75v-15A1.75 1.75 0 0 1 4.5 2.75ZM5.7 9.7h2.6v8.6H5.7zM7 5.4a1.55 1.55 0 1 0 0 3.1 1.55 1.55 0 0 0 0-3.1Zm3.1 4.3h2.5v1.2a2.8 2.8 0 0 1 2.6-1.4c2.75 0 3.15 1.6 3.15 4V18.3h-2.6v-4.2c0-1 0-2.3-1.4-2.3s-1.6 1.1-1.6 2.2v4.3h-2.65Z"/></svg></a>
+          <a href="https://youtu.be/aHVLVKfjBp8" aria-label="YouTube" title="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path fill-rule="evenodd" d="M21.95 7.06a2.7 2.7 0 0 0-1.9-1.9C18.4 4.7 12 4.7 12 4.7s-6.4 0-8.05.46a2.7 2.7 0 0 0-1.9 1.9A25.6 25.6 0 0 0 1.6 12c0 1.55.13 3.4.45 4.94a2.7 2.7 0 0 0 1.9 1.9c1.65.46 8.05.46 8.05.46s6.4 0 8.05-.46a2.7 2.7 0 0 0 1.9-1.9c.32-1.54.45-3.39.45-4.94s-.13-3.4-.45-4.94ZM10 8.8v6.4l5.6-3.2Z"/></svg></a>
+        </div>
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <nav aria-label="Privacy">
+        <a href="https://bencolmanrealestate.com.au/privacy-policy/">Privacy policy</a>
+        <a href="https://bunbury.eldersrealestate.com.au/wp-content/uploads/sites/47/2025/04/ELDERS-Privacy-Collection-Statement.pdf">Privacy collection statement</a>
+      </nav>
+      <a class="return-top" href="#main" aria-label="Back to top"><span>Back to top</span><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </div>
+</footer>
+<dialog class="guide-dialog" id="guide-dialog" aria-labelledby="request-dialog-title">
   <div class="guide-dialog-header">
     <div><h2 id="request-dialog-title">Ben’s guide request form</h2>
       <a href="https://thesmartsellersguide.com.au/lead-form" data-guide-direct target="_blank" rel="noopener">Open form in a new tab</a>
