@@ -1400,18 +1400,19 @@ html:has(.guide-dialog[open]){overflow:hidden}
     mode.querySelector('span').textContent = compact.matches ? (sliding ? 'Show both' : 'Try slider') : label;
     mode.setAttribute('aria-label', compact.matches ? (sliding ? 'Show both photos' : 'Try slider to compare photos') : label);
   }
-  compact.addEventListener('change', showMode);
-  showMode();
-  mode.addEventListener('click', () => {
-    const sliding = photos.classList.toggle('is-sliding');
+  function setSliding(sliding) {
+    photos.classList.toggle('is-sliding', sliding);
     wipe.hidden = !sliding;
     showMode();
     if (sliding) {
       amount.value = 50;
       showAmount();
     }
-  });
+  }
+  compact.addEventListener('change', showMode);
+  mode.addEventListener('click', () => setSliding(wipe.hidden));
   amount.addEventListener('input', showAmount);
+  setSliding(true);
   mode.hidden = false;
 })();
 </script>
